@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+* {
+  @apply transition-colors;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Input field styles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  @apply transition-all duration-200;
+}
+
+input[type="file"]::file-selector-button {
+  @apply bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-emerald-700 cursor-pointer transition-colors;
+  border: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Utility classes */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-emerald-700 hover:shadow-lg active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:shadow-md;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg bg-slate-200 px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-md transition-all duration-200 hover:bg-slate-300 hover:shadow-lg active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+}
+
+.input-field {
+  @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 placeholder-slate-500 transition-all duration-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none disabled:bg-slate-100 disabled:cursor-not-allowed;
+}
+
+.label-muted {
+  @apply block text-sm font-medium text-slate-700 mb-2;
+}
+
+.card-hover {
+  @apply transition-all duration-200;
+}
+
+.card-hover:hover {
+  @apply shadow-lg -translate-y-1;
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+.badge-emerald {
+  @apply bg-emerald-100 text-emerald-700;
+}
+
+.badge-blue {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.badge-amber {
+  @apply bg-amber-100 text-amber-700;
+}
+
+.badge-red {
+  @apply bg-red-100 text-red-700;
+}
+
+/* Page animations */
+.page-shell {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Enhanced card hover effects */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  @apply shadow-xl -translate-y-1;
+}
+
+/* Glass morphism effect */
+.glass {
+  @apply bg-white/80 backdrop-blur-xl border border-white/20;
+}
+
+/* Gradient text animation */
+.gradient-text-animated {
+  @apply bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* Enhanced button styles */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:bg-emerald-700 hover:shadow-emerald-500/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:shadow-lg disabled:hover:translate-y-0;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg bg-slate-200 px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-lg transition-all duration-200 hover:bg-slate-300 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+}
+
+/* Enhanced input styles */
+.input-field {
+  @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 placeholder-slate-500 transition-all duration-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200/50 focus:shadow-lg focus:shadow-emerald-100 focus:outline-none disabled:bg-slate-100 disabled:cursor-not-allowed;
+}
+
+/* Loading states */
+.loading-dots {
+  @apply flex gap-1;
+}
+
+.loading-dots span {
+  @apply w-2 h-2 bg-emerald-600 rounded-full;
+  animation: typingDot 1.4s ease-in-out infinite both;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* Toast notification styles */
+.toast {
+  @apply fixed right-4 top-20 z-50 max-w-sm;
+  animation: fadeInRight 0.3s ease-out forwards;
+}
+
+/* Scroll reveal animation helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent;
+}
+
+/* Success/Error message animations */
+.message-enter {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply animate-pulse bg-slate-200 rounded;
+}
+
+/* Form group spacing */
+.form-group {
+  @apply space-y-2;
+}
+
+/* Center content helper */
+.center-content {
+  @apply flex items-center justify-center;
+}
+
+/* Responsive grid */
+.responsive-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* Shadow utilities */
+.shadow-hover {
+  @apply shadow-md hover:shadow-lg transition-shadow duration-200;
+}
+
+/* Border utilities */
+.border-emerald {
+  @apply border-emerald-200;
+}
+
+/* Text utilities */
+.text-muted {
+  @apply text-slate-500;
+}
+
+.text-subtle {
+  @apply text-slate-600;
+}
+
+/* Status indicators */
+.status-pulse {
+  @apply relative;
+}
+
+.status-pulse::after {
+  content: '';
+  @apply absolute inset-0 rounded-full bg-emerald-500/30;
+  animation: pulseScale 2s ease-out infinite;
+}
+
+/* Number counter animation */
+.counter-animate {
+  animation: countUp 0.5s ease-out forwards;
+}
+
+/* Image hover zoom */
+.img-zoom {
+  @apply overflow-hidden;
+}
+
+.img-zoom img {
+  @apply transition-transform duration-500 ease-out;
+}
+
+.img-zoom:hover img {
+  @apply scale-110;
+}
+
+/* Focus ring animation */
+.focus-ring {
+  @apply transition-all duration-200;
+}
+
+.focus-ring:focus {
+  @apply ring-2 ring-emerald-500 ring-offset-2;
+}
+
+/* Slide in panel */
+.slide-panel {
+  @apply transition-transform duration-300 ease-out;
+}
+
+.slide-panel.closed {
+  transform: translateX(100%);
+}
+
+.slide-panel.open {
+  transform: translateX(0);
+}

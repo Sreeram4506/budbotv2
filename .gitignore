@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+backend/
+frontend/
+**/__pycache__/
+**/*.pyc
+.venv/
+.venv*/
+backend/data/
 
 # Editor directories and files
 .vscode/*
